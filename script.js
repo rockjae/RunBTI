@@ -632,9 +632,10 @@ function showResults() {
     .sort((left, right) => right.score - left.score);
 
   const [topMatch, secondMatch, thirdMatch] = matches;
+  const compatibility = getCompatibilitySummary(topMatch);
   state.activeResultId = topMatch.id;
   renderTypeGrid();
-  renderTopMatch(topMatch, profile);
+  renderTopMatch(topMatch, profile, compatibility);
   renderTopMatches([topMatch, secondMatch, thirdMatch]);
 
   const shareText = `내 RunBTI는 ${topMatch.name} ${topMatch.emoji}!\n${topMatch.tagline}\nTop 매칭 ${topMatch.percent}% · ${window.location.href}`;
@@ -644,7 +645,7 @@ function showResults() {
   elements.resultPanel.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
-function renderTopMatch(match, profile) {
+function renderTopMatch(match, profile, compatibility) {
   const profileHighlights = describeProfile(profile);
 
   elements.resultMain.innerHTML = `
@@ -668,6 +669,40 @@ function renderTopMatch(match, profile) {
           <ul class="bullet-list">
             ${match.strengths.map((item) => `<li>${item}</li>`).join("")}
           </ul>
+        </div>
+        <div class="result-section">
+          <h4>천상의 짝궁</h4>
+          <div class="match-item">
+            <div class="match-item__left">
+              <span>${compatibility.best.emoji}</span>
+              <div>
+                <strong>${compatibility.best.name}</strong>
+                <div class="type-card__tagline">${compatibility.best.tagline}</div>
+              </div>
+            </div>
+            <span class="match-item__score">찰떡 조합</span>
+          </div>
+          <p>${compatibility.best.description}</p>
+          <div class="tag-row">
+            ${compatibility.best.reasons.map((item) => `<span class="tag">${item}</span>`).join("")}
+          </div>
+        </div>
+        <div class="result-section">
+          <h4>안 맞는 조합</h4>
+          <div class="match-item">
+            <div class="match-item__left">
+              <span>${compatibility.worst.emoji}</span>
+              <div>
+                <strong>${compatibility.worst.name}</strong>
+                <div class="type-card__tagline">${compatibility.worst.tagline}</div>
+              </div>
+            </div>
+            <span class="match-item__score">온도차 주의</span>
+          </div>
+          <p>${compatibility.worst.description}</p>
+          <div class="tag-row">
+            ${compatibility.worst.reasons.map((item) => `<span class="tag">${item}</span>`).join("")}
+          </div>
         </div>
         <div class="result-section">
           <h4>주의 포인트</h4>
@@ -712,6 +747,66 @@ function scoreType(profile, typeProfile) {
     const typeValue = typeProfile[dimensionKey];
     return total + (4 - Math.abs(answerValue - typeValue));
   }, 0);
+}
+
+function getCompatibilitySummary(baseType) {
+  const pairings = runnerTypes
+    .filter((type) => type.id !== baseType.id)
+    .map((type) => ({
+      ...type,
+      score: scoreType(baseType.profile, type.profile),
+    }))
+    .sort((left, right) => right.score - left.score);
+
+  const best = pairings[0];
+  const worst = pairings[pairings.length - 1];
+
+  return {
+    best: {
+      ...best,
+      reasons: describeSharedDimensions(baseType.profile, best.profile),
+      description: buildCompatibilityDescription(baseType, best, "best"),
+    },
+    worst: {
+      ...worst,
+      reasons: describeClashingDimensions(baseType.profile, worst.profile),
+      description: buildCompatibilityDescription(baseType, worst, "worst"),
+    },
+  };
+}
+
+function buildCompatibilityDescription(baseType, otherType, mode) {
+  if (mode === "best") {
+    const reasons = describeSharedDimensions(baseType.profile, otherType.profile);
+    return `${reasons[0]}와 ${reasons[1]} 결이 비슷해서 같이 달리면 템포와 취향이 잘 맞아요. 서로 좋아하는 포인트를 바로 공유할 수 있는 조합이에요.`;
+  }
+
+  const reasons = describeClashingDimensions(baseType.profile, otherType.profile);
+  return `${reasons[0]}와 ${reasons[1]} 온도차가 커서 같이 달릴 때 기대하는 분위기와 목표가 자주 엇갈릴 수 있어요. 같이 뛴다면 페이스와 목적을 먼저 맞추는 게 좋아요.`;
+}
+
+function describeSharedDimensions(profileA, profileB) {
+  return Object.keys(dimensions)
+    .map((key) => ({
+      key,
+      gap: Math.abs(profileA[key] - profileB[key]),
+      average: (profileA[key] + profileB[key]) / 2,
+    }))
+    .sort((left, right) => left.gap - right.gap || right.average - left.average)
+    .slice(0, 2)
+    .map(({ key }) => dimensions[key]);
+}
+
+function describeClashingDimensions(profileA, profileB) {
+  return Object.keys(dimensions)
+    .map((key) => ({
+      key,
+      gap: Math.abs(profileA[key] - profileB[key]),
+      average: (profileA[key] + profileB[key]) / 2,
+    }))
+    .sort((left, right) => right.gap - left.gap || right.average - left.average)
+    .slice(0, 2)
+    .map(({ key }) => dimensions[key]);
 }
 
 function describeProfile(profile) {
