@@ -23,6 +23,16 @@ const questions = [
     ],
   },
   {
+    dimension: "social",
+    label: "함께 달리는 성향",
+    prompt: "러닝 약속이 갑자기 잡히면 보통 어떤 편인가요?",
+    options: [
+      { title: "혼자 뛰던 계획 유지", description: "내 리듬을 지키는 쪽이 더 편하다.", value: 0 },
+      { title: "마음 맞는 사람만 합류", description: "소규모면 기분 좋게 일정을 바꿀 수 있다.", value: 2 },
+      { title: "새 얼굴도 반갑게 합류", description: "러닝은 모일수록 더 재밌어진다.", value: 4 },
+    ],
+  },
+  {
     dimension: "challenge",
     label: "도전 강도",
     prompt: "이번 시즌 러닝 목표와 가장 가까운 것은?",
@@ -30,6 +40,16 @@ const questions = [
       { title: "몸 풀고 기분 전환", description: "무리 없이 오래 즐길 수 있으면 만족.", value: 0 },
       { title: "적당히 성장하기", description: "기록도 조금씩 좋아지고 싶다.", value: 2 },
       { title: "강한 도전", description: "대회, 고도, 거리 모두 레벨업하고 싶다.", value: 4 },
+    ],
+  },
+  {
+    dimension: "challenge",
+    label: "도전 강도",
+    prompt: "러닝 코스가 예상보다 빡세 보일 때 마음은 어떤가요?",
+    options: [
+      { title: "무리 없게 조절", description: "즐겁게 마치는 게 더 중요하다.", value: 0 },
+      { title: "상황 보며 도전", description: "해볼 만하면 한 단계는 올려본다.", value: 2 },
+      { title: "오히려 더 끌린다", description: "힘든 코스일수록 승부욕이 생긴다.", value: 4 },
     ],
   },
   {
@@ -43,6 +63,16 @@ const questions = [
     ],
   },
   {
+    dimension: "plan",
+    label: "계획성",
+    prompt: "대회나 장거리 러닝을 앞두면 어떻게 준비하나요?",
+    options: [
+      { title: "큰 틀만 보고 간다", description: "당일 컨디션에 맞춰 유연하게 움직인다.", value: 0 },
+      { title: "필수 체크는 해둔다", description: "일정과 준비물 정도는 미리 챙긴다.", value: 2 },
+      { title: "세부 플랜까지 짠다", description: "페이스, 보급, 회복까지 미리 설계한다.", value: 4 },
+    ],
+  },
+  {
     dimension: "style",
     label: "스타일 표현력",
     prompt: "러닝룩을 고를 때 더 중요한 건?",
@@ -50,6 +80,16 @@ const questions = [
       { title: "편하면 최고", description: "기능만 괜찮으면 충분하다.", value: 0 },
       { title: "귀여움도 챙김", description: "색 조합과 사진발도 은근 중요하다.", value: 2 },
       { title: "컨셉까지 완벽히", description: "룩의 분위기와 캐릭터성이 러닝의 일부다.", value: 4 },
+    ],
+  },
+  {
+    dimension: "style",
+    label: "스타일 표현력",
+    prompt: "러닝 사진을 남길 때 가장 신경 쓰는 포인트는?",
+    options: [
+      { title: "굳이 안 남겨도 된다", description: "잘 뛰었으면 그걸로 충분하다.", value: 0 },
+      { title: "깔끔하게 한 장 정도", description: "기분 좋은 기록용 사진이면 만족한다.", value: 2 },
+      { title: "무드와 컬러까지 중요", description: "러닝의 장면과 분위기도 완성하고 싶다.", value: 4 },
     ],
   },
   {
@@ -63,6 +103,16 @@ const questions = [
     ],
   },
   {
+    dimension: "nature",
+    label: "자연/코스 취향",
+    prompt: "처음 가는 러닝 코스를 고를 때 더 끌리는 요소는?",
+    options: [
+      { title: "접근 쉽고 익숙한 동선", description: "헤매지 않고 편하게 달릴 수 있으면 좋다.", value: 0 },
+      { title: "풍경 좋은 공원 루프", description: "도심보다 여유로운 뷰가 있으면 더 좋다.", value: 2 },
+      { title: "거칠고 새로운 길", description: "자연 속 예측 불가한 코스가 더 설렌다.", value: 4 },
+    ],
+  },
+  {
     dimension: "data",
     label: "기록 분석력",
     prompt: "러닝이 끝난 뒤 앱을 얼마나 들여다보나요?",
@@ -70,6 +120,16 @@ const questions = [
       { title: "거의 안 본다", description: "끝났으면 끝, 느낌만 기억해도 충분하다.", value: 0 },
       { title: "기본 기록 확인", description: "거리, 페이스, 심박 정도는 본다.", value: 2 },
       { title: "숫자랑 친하다", description: "랩, 케이던스, 구간별 편차까지 확인한다.", value: 4 },
+    ],
+  },
+  {
+    dimension: "data",
+    label: "기록 분석력",
+    prompt: "러닝 컨디션이 좋지 않았던 날엔 무엇부터 보나요?",
+    options: [
+      { title: "그날 느낌만 기억", description: "몸이 무거웠다면 그걸로 충분하다.", value: 0 },
+      { title: "기본 원인 정도 체크", description: "페이스나 심박을 보고 대충 감을 잡는다.", value: 2 },
+      { title: "데이터로 원인 추적", description: "랩 변화와 수치 흐름을 보며 이유를 찾는다.", value: 4 },
     ],
   },
   {
@@ -83,6 +143,16 @@ const questions = [
     ],
   },
   {
+    dimension: "consistency",
+    label: "루틴 지속력",
+    prompt: "바쁜 주간에도 러닝을 챙기는 방식은 어떤가요?",
+    options: [
+      { title: "못 뛰면 다음을 기약", description: "일정이 무너지면 쉬어가는 편이다.", value: 0 },
+      { title: "짧게라도 맞춘다", description: "완벽하지 않아도 최소한의 리듬은 지킨다.", value: 2 },
+      { title: "어떻게든 시간을 낸다", description: "새벽이든 밤이든 루틴을 살릴 방법을 찾는다.", value: 4 },
+    ],
+  },
+  {
     dimension: "fun",
     label: "즐거움 추구력",
     prompt: "러닝 이후 가장 설레는 마무리는?",
@@ -90,6 +160,16 @@ const questions = [
       { title: "샤워 후 휴식", description: "조용히 정리하고 회복하는 시간이 좋다.", value: 0 },
       { title: "커피나 브런치", description: "러닝 뒤의 소소한 보상이 행복하다.", value: 2 },
       { title: "이벤트와 수다", description: "모여서 사진 찍고 썰 푸는 게 완성이다.", value: 4 },
+    ],
+  },
+  {
+    dimension: "fun",
+    label: "즐거움 추구력",
+    prompt: "러닝 약속을 잡을 때 가장 먼저 떠오르는 건?",
+    options: [
+      { title: "무리 없는 운동 자체", description: "몸 상태에 맞춰 편안하게 달리는 게 우선이다.", value: 0 },
+      { title: "소소한 보상 한 가지", description: "러닝 뒤 커피나 산책 같은 여운이 좋다.", value: 2 },
+      { title: "테마와 추억 만들기", description: "재밌는 컨셉이나 이벤트가 있으면 더 신난다.", value: 4 },
     ],
   },
   {
@@ -103,6 +183,16 @@ const questions = [
     ],
   },
   {
+    dimension: "gear",
+    label: "장비 탐험도",
+    prompt: "러닝 전에 챙기는 장비 루틴은 어느 쪽에 가깝나요?",
+    options: [
+      { title: "최소한만 챙긴다", description: "필수만 있으면 바로 나갈 수 있다.", value: 0 },
+      { title: "상황에 따라 골라 쓴다", description: "날씨나 거리 보고 적당히 맞춰본다.", value: 2 },
+      { title: "세팅 자체가 즐겁다", description: "신발, 양말, 보틀, 액세서리 조합까지 점검한다.", value: 4 },
+    ],
+  },
+  {
     dimension: "speed",
     label: "속도 지향성",
     prompt: "러닝할 때 가장 끌리는 페이스 감각은?",
@@ -110,6 +200,16 @@ const questions = [
       { title: "대화 가능한 여유", description: "오래 달릴 수 있는 편안함이 좋다.", value: 0 },
       { title: "조금은 숨차게", description: "성취감이 느껴질 만큼은 밀어붙이고 싶다.", value: 2 },
       { title: "심장을 두드리게", description: "스피드 훈련과 짜릿함이 러닝의 맛이다.", value: 4 },
+    ],
+  },
+  {
+    dimension: "speed",
+    label: "속도 지향성",
+    prompt: "컨디션이 좋은 날, 페이스를 어떻게 가져가고 싶나요?",
+    options: [
+      { title: "끝까지 안정적으로", description: "무리 없이 기분 좋은 흐름을 유지하고 싶다.", value: 0 },
+      { title: "중간엔 조금 밀어본다", description: "가벼운 자극으로 성취감을 챙기고 싶다.", value: 2 },
+      { title: "오늘은 기록 욕심", description: "확실하게 끌어올리는 세션이 가장 짜릿하다.", value: 4 },
     ],
   },
 ];
@@ -484,6 +584,7 @@ const state = {
 };
 
 const elements = {};
+const typeScoreStats = buildTypeScoreStats();
 
 document.addEventListener("DOMContentLoaded", () => {
   cacheElements();
@@ -615,28 +716,36 @@ function renderTypeGrid() {
 }
 
 function showResults() {
-  const profile = questions.reduce((accumulator, question, index) => {
-    accumulator[question.dimension] = state.answers[index] ?? 2;
-    return accumulator;
-  }, {});
+  const profile = buildProfile(state.answers);
 
   const matches = runnerTypes
     .map((type) => {
-      const score = scoreType(profile, type.profile);
+      const rawScore = scoreQuizAnswers(state.answers, type.profile);
+      const stats = typeScoreStats.get(type.id);
+      const calibratedScore = (rawScore - stats.mean) / stats.std;
       return {
         ...type,
-        score,
-        percent: Math.round((score / (Object.keys(dimensions).length * 4)) * 100),
+        rawScore,
+        calibratedScore,
+        percent: Math.round((rawScore / (questions.length * 4)) * 100),
       };
     })
-    .sort((left, right) => right.score - left.score);
+    .sort(
+      (left, right) =>
+        right.calibratedScore - left.calibratedScore || right.rawScore - left.rawScore
+    );
 
-  const [topMatch, secondMatch, thirdMatch] = matches;
+  const topCandidates = matches.filter(
+    (match) => Math.abs(match.calibratedScore - matches[0].calibratedScore) < 1e-9
+  );
+  const topMatch = pickTopMatch(topCandidates, state.answers);
+  const remainingMatches = matches.filter((match) => match.id !== topMatch.id);
+  const visibleMatches = [topMatch, ...remainingMatches].slice(0, 3);
   const compatibility = getCompatibilitySummary(topMatch);
   state.activeResultId = topMatch.id;
   renderTypeGrid();
   renderTopMatch(topMatch, profile, compatibility);
-  renderTopMatches([topMatch, secondMatch, thirdMatch]);
+  renderTopMatches(visibleMatches);
 
   const shareText = `내 RunBTI는 ${topMatch.name} ${topMatch.emoji}!\n${topMatch.tagline}\nTop 매칭 ${topMatch.percent}% · ${window.location.href}`;
   elements.shareCopy.textContent = shareText;
@@ -747,6 +856,70 @@ function scoreType(profile, typeProfile) {
     const typeValue = typeProfile[dimensionKey];
     return total + (4 - Math.abs(answerValue - typeValue));
   }, 0);
+}
+
+function scoreQuizAnswers(answers, typeProfile) {
+  return questions.reduce((total, question, index) => {
+    const answerValue = answers[index] ?? 2;
+    const typeValue = typeProfile[question.dimension];
+    return total + (4 - Math.abs(answerValue - typeValue));
+  }, 0);
+}
+
+function buildProfile(answers) {
+  const grouped = Object.keys(dimensions).reduce((accumulator, dimensionKey) => {
+    accumulator[dimensionKey] = { total: 0, count: 0 };
+    return accumulator;
+  }, {});
+
+  questions.forEach((question, index) => {
+    const value = answers[index] ?? 2;
+    grouped[question.dimension].total += value;
+    grouped[question.dimension].count += 1;
+  });
+
+  return Object.entries(grouped).reduce((profile, [dimensionKey, stats]) => {
+    profile[dimensionKey] = stats.count === 0 ? 2 : stats.total / stats.count;
+    return profile;
+  }, {});
+}
+
+function pickTopMatch(candidates, answers) {
+  if (candidates.length === 1) {
+    return candidates[0];
+  }
+
+  const hash = answers.reduce((total, value, index) => {
+    const safeValue = value ?? 2;
+    return total + safeValue * (index + 3);
+  }, 0);
+
+  return candidates[hash % candidates.length];
+}
+
+function buildTypeScoreStats() {
+  const optionValues = [0, 2, 4];
+
+  return new Map(
+    runnerTypes.map((type) => {
+      let mean = 0;
+      let variance = 0;
+
+      questions.forEach((question) => {
+        const typeValue = type.profile[question.dimension];
+        const scores = optionValues.map((value) => 4 - Math.abs(value - typeValue));
+        const questionMean = scores.reduce((total, score) => total + score, 0) / scores.length;
+        const questionVariance =
+          scores.reduce((total, score) => total + (score - questionMean) ** 2, 0) /
+          scores.length;
+
+        mean += questionMean;
+        variance += questionVariance;
+      });
+
+      return [type.id, { mean, std: Math.sqrt(variance) || 1 }];
+    })
+  );
 }
 
 function getCompatibilitySummary(baseType) {
