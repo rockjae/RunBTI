@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RunBTI - 러너 성격 유형 테스트</title>
+    <meta
+      name="description"
+      content="30가지 러너 성격 유형 중 내 러닝 캐릭터를 찾아보는 귀여운 BTI 테스트"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <nav class="topbar">
+          <a class="brand" href="#top">
+            <span class="brand__badge">🏃</span>
+            <span>RunBTI</span>
+          </a>
+          <div class="topbar__actions">
+            <a class="pill-link" href="#types">30가지 유형</a>
+            <a class="pill-link pill-link--accent" href="#quiz">테스트 시작</a>
+          </div>
+        </nav>
+
+        <section class="hero__content" id="top">
+          <div class="hero__copy">
+            <p class="eyebrow">러닝 커뮤니티 밈 + 성향 분석 + 귀여움 한 스푼</p>
+            <h1>나는 어떤 러너일까?<br />30가지 RunBTI로 찾아보자</h1>
+            <p class="hero__description">
+              트레일런형, 펀런형, 마라토너형, 셰르파형, 철인형, 코스프레형까지.
+              러닝할 때 드러나는 취향과 습관을 모아, 내 달리기 캐릭터를 콕 집어주는
+              한국어 러너 성격 테스트예요.
+            </p>
+            <div class="hero__buttons">
+              <button class="primary-button" id="start-quiz-button" type="button">
+                10문항으로 내 유형 찾기
+              </button>
+              <a class="secondary-button" href="#types">유형 먼저 둘러보기</a>
+            </div>
+            <div class="hero__stats">
+              <article class="stat-card">
+                <strong>30</strong>
+                <span>러너 유형</span>
+              </article>
+              <article class="stat-card">
+                <strong>10</strong>
+                <span>가벼운 질문</span>
+              </article>
+              <article class="stat-card">
+                <strong>Top 3</strong>
+                <span>매칭 결과</span>
+              </article>
+            </div>
+          </div>
+
+          <aside class="hero__preview">
+            <div class="preview-card preview-card--main">
+              <span class="preview-card__emoji">🎀</span>
+              <h2>귀엽지만 꽤 정확한 분석</h2>
+              <p>
+                기록 집착형인지, 풍경 감상형인지, 모임 중심형인지, 장비 탐험형인지
+                러닝 취향을 입체적으로 읽어줘요.
+              </p>
+            </div>
+            <div class="preview-grid">
+              <div class="preview-card">
+                <span class="preview-card__emoji">⛰️</span>
+                <span>트레일런형</span>
+              </div>
+              <div class="preview-card">
+                <span class="preview-card__emoji">🎉</span>
+                <span>펀런형</span>
+              </div>
+              <div class="preview-card">
+                <span class="preview-card__emoji">📈</span>
+                <span>기록분석형</span>
+              </div>
+              <div class="preview-card">
+                <span class="preview-card__emoji">🎭</span>
+                <span>코스프레형</span>
+              </div>
+            </div>
+          </aside>
+        </section>
+      </header>
+
+      <main class="content">
+        <section class="section section--soft">
+          <div class="section-heading">
+            <p class="eyebrow">왜 재밌냐면</p>
+            <h2>기분이 아니라 러닝 습관으로 보는 성격 테스트</h2>
+          </div>
+          <div class="feature-grid">
+            <article class="feature-card">
+              <span class="feature-card__icon">💗</span>
+              <h3>커뮤니티 감성</h3>
+              <p>실제 러너들이 자주 말하는 밈과 유형을 살짝 과장해 귀엽게 담았어요.</p>
+            </article>
+            <article class="feature-card">
+              <span class="feature-card__icon">🧠</span>
+              <h3>성향 기반 매칭</h3>
+              <p>사회성, 도전심, 데이터 사랑, 장비 욕심 등 10개 축으로 유형을 계산해요.</p>
+            </article>
+            <article class="feature-card">
+              <span class="feature-card__icon">📦</span>
+              <h3>30개 결과 카드</h3>
+              <p>대표 강점, 주의 포인트, 추천 미션까지 바로 공유하고 저장할 수 있어요.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="types">
+          <div class="section-heading">
+            <p class="eyebrow">러너 도감</p>
+            <h2>30가지 RunBTI 유형 미리 보기</h2>
+            <p>아래 카드들은 테스트 결과와 연결돼요. 마음에 드는 유형을 먼저 골라봐도 재밌어요.</p>
+          </div>
+          <div class="type-grid" id="type-grid"></div>
+        </section>
+
+        <section class="section section--quiz" id="quiz">
+          <div class="section-heading">
+            <p class="eyebrow">RunBTI 테스트</p>
+            <h2>지금의 러닝 취향으로 답해보세요</h2>
+            <p>정답은 없어요. 가장 자주 떠오르는 내 모습에 가까운 선택을 누르면 됩니다.</p>
+          </div>
+
+          <div class="quiz-shell">
+            <div class="quiz-shell__header">
+              <div>
+                <span class="quiz-shell__label" id="question-counter">1 / 10</span>
+                <h3 id="question-title">질문을 불러오는 중...</h3>
+              </div>
+              <span class="question-chip" id="dimension-label">러닝 성향</span>
+            </div>
+
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-track__bar" id="progress-bar"></div>
+            </div>
+
+            <div class="choice-list" id="choice-list"></div>
+
+            <div class="quiz-shell__footer">
+              <button class="ghost-button" id="previous-button" type="button">이전 질문</button>
+              <button class="primary-button" id="next-button" type="button">다음 질문</button>
+            </div>
+          </div>
+
+          <div class="result-panel hidden" id="result-panel">
+            <div class="result-panel__main" id="result-main"></div>
+            <div class="result-panel__side">
+              <div class="sub-card">
+                <h3>Top 3 매칭</h3>
+                <div id="top-matches"></div>
+              </div>
+              <div class="sub-card">
+                <h3>한 줄 공유</h3>
+                <p id="share-copy"></p>
+                <button class="secondary-button secondary-button--block" id="share-button" type="button">
+                  결과 문구 복사하기
+                </button>
+                <p class="share-status" id="share-status" aria-live="polite"></p>
+              </div>
+              <div class="sub-card">
+                <h3>다시 해보기</h3>
+                <p>컨디션이 바뀌면 유형도 달라질 수 있어요. 주말 러닝 버전으로 다시 해보세요.</p>
+                <button class="ghost-button ghost-button--block" id="restart-button" type="button">
+                  테스트 초기화
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>RunBTI · 러닝 취향을 귀엽게 번역한 성격 테스트</p>
+        <p>오늘의 러닝 무드와 가장 닮은 유형을 찾아서 친구들과 공유해보세요.</p>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
